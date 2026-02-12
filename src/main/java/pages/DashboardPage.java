@@ -15,6 +15,8 @@ public class DashboardPage extends BasePage{
 //    By.xpath("//a[text()='Logout']")
 //    By.xpath("//a[@href='web/index.php/auth/logout']")
 
+    private static final By FOOTER = By.xpath("//div[@class='oxd-layout-footer']");
+
 //    locator chung cho casc menu item bên trái, tìm theo text
     private static By sideMenuByText(String text) {
         return By.xpath("//span[@class='oxd-text oxd-text--span oxd-main-menu-item--name' and text()='" + text + "']");
@@ -63,5 +65,24 @@ public class DashboardPage extends BasePage{
             }
         }
         return true;
+    }
+
+    public void scrollToBottom() {
+        js.executeScript("window.scrollTo(0, document.body.scrollHeight);");
+    }
+
+    public void scrollToTop() {
+        js.executeScript("window.scrollTo(0,0);");
+    }
+
+    public void scrollToElement(WebElement element) {
+        js.executeScript("arguments[0].scrollIntoView({behavior: 'smooth', block: 'end'});", element);
+        js.executeScript("arguments[0].style.border='2px solid red';", element);
+        js.executeScript("arguments[0].style.backgroundColor='yellow';", element);
+    }
+
+    public void scrollToFooterAndHighlight() {
+        WebElement footer = driver.findElement(FOOTER);
+        scrollToElement(footer);
     }
 }

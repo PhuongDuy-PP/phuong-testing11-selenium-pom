@@ -37,4 +37,22 @@ public class DashboardTest extends BaseTest{
                 "Tất cả menu chính phải được hiển thị trên Dashboard"
         );
     }
+
+    @Test
+    public void testScroll() throws InterruptedException {
+        LoginPage loginPage = new LoginPage(driver, wait);
+        loginPage.login("Admin", "admin123");
+
+        DashboardPage dashboardPage = new DashboardPage(driver, wait);
+        Thread.sleep(3000);
+        dashboardPage.scrollToBottom();
+        Thread.sleep(3000);
+
+        dashboardPage.scrollToTop();
+        Thread.sleep(3000);
+
+        dashboardPage.scrollToFooterAndHighlight();
+        Thread.sleep(3000);
+        Assert.assertTrue(true);
+    }
 }
