@@ -38,23 +38,30 @@ public class LoginPage extends BasePage{
     public void enterUsername(String username) throws InterruptedException {
 //        tìm element ô input username
         WebElement usernameInput = driver.findElement(USERNAME_INPUT);
+        highlight(usernameInput);
 //        clear để xóa sạch value trên ô input
         usernameInput.clear();
 //        fill value username vào ô input
         usernameInput.sendKeys(username);
 //        thêm wait nếu cần
         Thread.sleep(2000);
+        unHighlight(usernameInput);
     }
 
     public void enterPassword(String password) throws InterruptedException {
         WebElement passwordInput = driver.findElement(PASSWORD_INPUT);
+        highlight(passwordInput);
+
         passwordInput.clear();
         passwordInput.sendKeys(password);
+
         Thread.sleep(2000);
+        unHighlight(passwordInput);
     }
 
     public void clickLoginBtn() {
         WebElement loginBtn = driver.findElement(LOGIN_BTN);
+        highlight(loginBtn);
         loginBtn.click();
     }
 

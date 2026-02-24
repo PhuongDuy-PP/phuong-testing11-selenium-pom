@@ -22,6 +22,15 @@ public class DashboardPage extends BasePage{
         return By.xpath("//span[@class='oxd-text oxd-text--span oxd-main-menu-item--name' and text()='" + text + "']");
     }
 
+    public void clickMenuMyInfo() {
+        WebElement myInfo = wait.until(ExpectedConditions.elementToBeClickable(sideMenuByText("My Info")));
+        highlight(myInfo);
+        myInfo.click();
+//        unHighlight(myInfo);
+
+        wait.until(ExpectedConditions.urlContains("pim/viewPersonalDetails"));
+    }
+
     public DashboardPage(WebDriver driver, WebDriverWait wait) {
         super(driver, wait);
     }
