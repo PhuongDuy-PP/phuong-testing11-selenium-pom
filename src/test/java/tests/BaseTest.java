@@ -25,6 +25,11 @@ public class BaseTest {
         ChromeOptions options = new ChromeOptions();
         options.addArguments("--start-maximized");
         options.addArguments("--disable-notifications");
+        options.addArguments("--disable-gpu", "--no-sandbox");
+
+        if ("true".equals(System.getenv("CI"))) {
+            options.addArguments("--headless=new");
+        }
 
 //        khởi tạo ChromeDriver với cấu hình đang xét
         driver = new ChromeDriver(options);
