@@ -9,7 +9,9 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Listeners;
+import utils.VideoRecorder;
 
+import java.lang.reflect.Method;
 import java.time.Duration;
 
 @Listeners(ExtentTestListener.class)
@@ -19,7 +21,7 @@ public class BaseTest {
 
 //    setup môi trường test
     @BeforeMethod
-    public void setup() {
+    public void setup(Method method) {
         WebDriverManager.chromedriver().setup();
 
         ChromeOptions options = new ChromeOptions();
@@ -34,11 +36,18 @@ public class BaseTest {
 //        khởi tạo ChromeDriver với cấu hình đang xét
         driver = new ChromeDriver(options);
         wait = new WebDriverWait(driver, Duration.ofSeconds(30));
+
+        try {
+            VideoRecorder.startRecording(method.getName());
+        } catch (Exception ignored) {}
     }
 
     @AfterMethod
     public void tearDown() {
         if(driver != null) {
+            try{
+                VideoRecorder.stopRecording();
+            } catch (Exception e) {}
             driver.quit();
         }
     }
