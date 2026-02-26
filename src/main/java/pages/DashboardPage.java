@@ -31,6 +31,16 @@ public class DashboardPage extends BasePage{
         wait.until(ExpectedConditions.urlContains("pim/viewPersonalDetails"));
     }
 
+    public void clickMenuAdmin() throws Exception {
+        WebElement admin = wait.until(ExpectedConditions.elementToBeClickable(sideMenuByText("Admin")));
+        highlight(admin);
+        admin.click();
+//        unHighlight(myInfo);
+
+        Thread.sleep(3000);
+//        wait.until(ExpectedConditions.urlContains("admin/viewSystemUsers"));
+    }
+
     public DashboardPage(WebDriver driver, WebDriverWait wait) {
         super(driver, wait);
     }
